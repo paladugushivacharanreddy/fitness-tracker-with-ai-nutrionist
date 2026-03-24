@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Fitness AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg,#0f172a,#1e293b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.register-box{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:20px;
+    width:420px;
+    box-shadow:0 0 40px rgba(0,0,0,0.4);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+label{
+    font-size:13px;
+    opacity:0.8;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+input:focus,select:focus{
+    border:1px solid #22d3ee;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#22d3ee,#3b82f6);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px rgba(34,211,238,0.6);
+}
+
+a{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    color:#22d3ee;
+    text-decoration:none;
+    font-size:14px;
+}
+
+select{
+    width:100%;
+    padding:10px;
+    margin-top:6px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    appearance:none;
+}
+
+/* Dropdown options color */
+select option{
+    background:#0f172a;
+    color:white;
+}
+
+/* Hover effect */
+select option:hover{
+    background:#1e293b;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+select:focus{
+    border:1px solid #22d3ee;
+    box-shadow:0 0 10px rgba(34,211,238,0.6);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="register-box">
+
+<h2>Create Your Fitness AI Account</h2>
+
+<form method="POST">
+
+    <label>Full Name</label>
+    <input type="text" name="name" required>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Password</label>
+    <input type="password" name="password" required>
+
+    <label>Height (cm)</label>
+    <input type="number" name="height" required>
+
+    <label>Weight (kg)</label>
+    <input type="number" name="weight" required>
+
+    <label>Fitness Goal</label>
+    <select name="goal" required>
+        <option value="">Select Goal</option>
+        <option>Weight Loss</option>
+        <option>Weight Gain</option>
+        <option>Muscle Gain</option>
+        <option>Maintain</option>
+    </select>
+
+    <label>Food Preference</label>
+    <select name="food_type" required>
+        <option value="">Select Food Type</option>
+        <option>Vegetarian</option>
+        <option>Non-Vegetarian</option>
+    </select>
+
+    <label>Activity Level</label>
+    <select name="activity_level" required>
+        <option value="">Select Activity Level</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+    </select>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<a href="/login">Already have account? Login</a>
+
+</div>
+
+</body>
+</html>

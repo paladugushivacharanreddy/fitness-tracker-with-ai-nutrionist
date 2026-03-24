@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Fitness AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+}
+
+/* Sidebar */
+.sidebar{
+    position:fixed;
+    height:100vh;
+    width:230px;
+    background:#0b1220;
+    padding-top:30px;
+}
+
+.sidebar h4{
+    text-align:center;
+    margin-bottom:40px;
+    font-weight:600;
+}
+
+.sidebar a{
+    display:block;
+    padding:12px 25px;
+    color:#cbd5e1;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:#1e293b;
+    color:white;
+    border-left:4px solid #22d3ee;
+}
+
+/* Content */
+.content{
+    margin-left:230px;
+    padding:30px;
+}
+
+.card-box{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:18px;
+    backdrop-filter:blur(8px);
+    transition:0.3s;
+}
+
+.card-box:hover{
+    transform:translateY(-5px);
+}
+
+.stat-title{
+    font-size:14px;
+    opacity:0.7;
+}
+
+.stat-value{
+    font-size:26px;
+    font-weight:700;
+}
+
+.section-title{
+    font-weight:600;
+    margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h4>Fitness AI</h4>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/profile">Profile</a>
+    <a href="/nutrition">AI Nutrition</a>
+    <a href="/google_login">Sync Google Fit</a>
+    <a href="/logout" class="text-danger">Logout</a>
+</div>
+
+<div class="content">
+
+<h4 class="mb-4">Welcome {{ name }} 👋</h4>
+
+<!-- Stats -->
+<div class="row g-4">
+
+    <div class="col-md-2">
+        <div class="card-box text-center">
+            <div class="stat-title">Steps</div>
+            <div class="stat-value text-info">{{ steps|default(0) }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card-box text-center">
+            <div class="stat-title">Heart Rate</div>
+            <div class="stat-value text-danger">{{ heart_rate|default(0) }} bpm</div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card-box text-center">
+            <div class="stat-title">Energy</div>
+            <div class="stat-value text-warning">{{ calories|default(0) }} kcal</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-box text-center">
+            <div class="stat-title">BMI</div>
+            <div class="stat-value text-success">{{ bmi|default(0) }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-box text-center">
+            <div class="stat-title">Protein Needed</div>
+            <div class="stat-value text-primary">{{ protein|default(0) }} g</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Today + AI -->
+<div class="row mt-5 g-4">
+
+    <div class="col-md-6">
+        <div class="card-box">
+            <div class="section-title">Today's Steps Progress</div>
+            <canvas id="todayChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card-box">
+            <div class="section-title">AI Suggestions</div>
+            <p>🔥 Maintain daily consistency</p>
+            <p>💧 Drink 3L water</p>
+            <p>💪 Protein: {{ protein|default(0) }} g</p>
+            <p>❤️ Heart avg: {{ heart_rate|default(0) }} bpm</p>
+            <p>🏃 Target: 8000+ steps</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Weekly Charts -->
+<div class="row mt-5 g-4">
+
+    <div class="col-md-6">
+        <div class="card-box">
+            <div class="section-title">Weekly Steps</div>
+            <canvas id="weeklyStepsChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card-box">
+            <div class="section-title">Weekly Heart Rate</div>
+            <canvas id="weeklyHeartChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+const todaySteps = {{ steps|default(0) }};
+const weeklySteps = {{ weekly_steps|default([0,0,0,0,0,0,0])|tojson }};
+const weeklyHeart = {{ weekly_heart|default([0,0,0,0,0,0,0])|tojson }};
+
+// Donut Chart
+new Chart(document.getElementById("todayChart"), {
+    type: 'doughnut',
+    data: {
+        labels: ['Completed','Remaining'],
+        datasets: [{
+            data: [todaySteps, Math.max(10000 - todaySteps, 0)],
+            backgroundColor: ['#22d3ee','#1e293b'],
+            borderWidth: 0
+        }]
+    },
+    options:{
+        cutout:'70%',
+        plugins:{ legend:{ labels:{color:'white'} } }
+    }
+});
+
+// Weekly Steps
+new Chart(document.getElementById("weeklyStepsChart"), {
+    type: 'bar',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+            label: 'Steps',
+            data: weeklySteps,
+            backgroundColor: '#22d3ee'
+        }]
+    },
+    options:{
+        plugins:{ legend:{ labels:{color:'white'} } },
+        scales:{
+            x:{ ticks:{color:'white'} },
+            y:{ ticks:{color:'white'} }
+        }
+    }
+});
+
+// Weekly Heart
+new Chart(document.getElementById("weeklyHeartChart"), {
+    type: 'line',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+            label: 'Heart Rate',
+            data: weeklyHeart,
+            borderColor: '#ef4444',
+            backgroundColor: 'rgba(239,68,68,0.2)',
+            tension:0.4,
+            fill:true
+        }]
+    },
+    options:{
+        plugins:{ legend:{ labels:{color:'white'} } },
+        scales:{
+            x:{ ticks:{color:'white'} },
+            y:{ ticks:{color:'white'} }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
